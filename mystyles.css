@@ -1,0 +1,158 @@
+/* GENERAL PAGE STYLING */
+body {
+    margin: 0;
+    color: #2b2b2b;
+
+    /* Layered Kenyan safari + map paper feel */
+    background:
+        /* faint safari grass texture */
+        url("https://www.transparenttextures.com/patterns/grass.png"),
+        
+        /* subtle map paper grain */
+        url("https://www.transparenttextures.com/patterns/old-map.png"),
+
+        /* base parchment */
+        #f3e7c9;
+
+    background-blend-mode: overlay, multiply, normal;
+    font-family: "Bradley Hand", cursive;
+}
+
+/* OPTIONAL GLOBAL KENYA SILHOUETTE OVERLAY */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+    /* Kenya / Africa silhouette overlay */
+    background-image: url("https://upload.wikimedia.org/wikipedia/commons/3/3c/Africa_blank_map.svg");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 60%;
+
+    opacity: 0.06;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* NAV */
+.nav {
+    background-color: rgba(17, 17, 17, 0.95);
+    padding: 12px;
+    border-bottom: 4px solid #bb0000;
+    position: relative;
+    z-index: 2;
+}
+
+.nav a {
+    color: #f5f5f5;
+    text-decoration: none;
+    margin-right: 15px;
+    font-weight: bold;
+}
+
+.nav a:hover {
+    color: #00a651;
+}
+
+/* HEADER */
+.header {
+    background:
+        linear-gradient(135deg, #111 0%, #bb0000 50%, #00a651 100%),
+        url("https://www.transparenttextures.com/patterns/paper-fibers.png");
+
+    color: white;
+    text-align: center;
+    padding: 40px;
+    font-family: "Comic Sans MS", cursive;
+    border-bottom: 5px solid #f5f5f5;
+
+    position: relative;
+    z-index: 2;
+}
+
+/* CONTENT SECTIONS */
+.content,
+.image-section,
+.list-section,
+.video-section,
+.tableau-section,
+.resume {
+    margin: 20px;
+    padding: 20px;
+
+    /* aged safari paper look */
+    background:
+        url("https://www.transparenttextures.com/patterns/cream-paper.png"),
+        rgba(255, 250, 235, 0.92);
+
+    border: 2px solid #111;
+    border-left: 6px solid #bb0000;
+    border-right: 6px solid #00a651;
+
+    border-radius: 10px;
+    box-shadow: 3px 3px 10px rgba(0,0,0,0.2);
+
+    position: relative;
+    z-index: 2;
+}
+
+/* IMAGE */
+.image-section img {
+    border-radius: 10px;
+    border: 3px solid #111;
+}
+
+/* HEADINGS */
+h1, h2, h3 {
+    font-family: "Comic Sans MS", "Bradley Hand", cursive;
+    color: #111;
+}
+
+h1 { color: #111; }
+h2 { color: #00a651; }
+h3 { color: #bb0000; }
+
+/* FOOTER */
+.footer {
+    text-align: center;
+    padding: 20px;
+    background: #111;
+    color: #f5f5f5;
+    border-top: 4px solid #00a651;
+    position: relative;
+    z-index: 2;
+}
+
+/* LINKS */
+a {
+    color: #bb0000;
+    font-weight: bold;
+}
+
+a:hover {
+    color: #00a651;
+    text-decoration: underline;
+}
+.game-link a {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 12px 20px;
+
+    background-color: #bb0000; /* Kenya red */
+    color: white;
+
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 8px;
+
+    border-left: 5px solid #111;
+    border-right: 5px solid #00a651;
+}
+
+.game-link a:hover {
+    background-color: #00a651;
+}

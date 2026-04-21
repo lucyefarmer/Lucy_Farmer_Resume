@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Kenya Safari Animal Guessing Game</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f2efe9;
+        text-align: center;
+        margin: 0;
+    }
+
+    .container {
+        margin-top: 50px;
+        padding: 20px;
+    }
+
+    h1 {
+        color: #2c6e49;
+    }
+
+    .game-box {
+        background: white;
+        padding: 30px;
+        margin: auto;
+        width: 400px;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    input {
+        padding: 10px;
+        width: 70%;
+        margin-top: 10px;
+    }
+
+    button {
+        padding: 10px 15px;
+        margin-top: 10px;
+        background-color: #2c6e49;
+        color: white;
+        border: none;
+        cursor: pointer;
+        border-radius: 5px;
+    }
+
+    button:hover {
+        background-color: #1b4332;
+    }
+
+    .message {
+        margin-top: 15px;
+        font-weight: bold;
+    }
+
+    .score {
+        margin-top: 10px;
+    }
+
+    a {
+        display: block;
+        margin-top: 20px;
+        color: #2c6e49;
+        text-decoration: none;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Kenya Safari Animal Game 🦁</h1>
+
+    <div class="game-box">
+        <p id="hint">Hint: </p>
+
+        <input type="text" id="guessInput" placeholder="Guess the animal">
+        <br>
+        <button onclick="checkGuess()">Submit Guess</button>
+
+        <p class="message" id="message"></p>
+        <p class="score" id="score">Score: 0</p>
+    </div>
+
+    <a href="../FromScratch.html">← Back to Travel Page</a>
+</div>
+
+<script>
+const animals = [
+    {name: "lion", hint: "Known as the king of the jungle"},
+    {name: "elephant", hint: "Largest land animal with a trunk"},
+    {name: "giraffe", hint: "Tallest animal with a long neck"},
+    {name: "zebra", hint: "Black and white striped animal"},
+    {name: "cheetah", hint: "Fastest land animal"},
+    {name: "leopard", hint: "Spotted big cat that climbs trees"},
+    {name: "rhino", hint: "Has a horn on its nose"},
+    {name: "hippo", hint: "Large animal that spends most time in water"},
+    {name: "hyena", hint: "Known for its laughing sound"},
+    {name: "buffalo", hint: "Part of the 'Big Five' with curved horns"},
+    {name: "wildebeest", hint: "Famous for large migrations"},
+    {name: "gazelle", hint: "Small, fast antelope"},
+    {name: "meerkat", hint: "Small animal that stands upright in groups"},
+    {name: "ostrich", hint: "Largest bird that cannot fly"},
+    {name: "flamingo", hint: "Pink bird that stands on one leg"},
+    {name: "baboon", hint: "Monkey with a colorful face"},
+    {name: "crocodile", hint: "Large reptile with powerful jaws"},
+    {name: "antelope", hint: "Graceful animal with horns"},
+    {name: "jackal", hint: "Wild dog related to wolves"},
+    {name: "vulture", hint: "Bird that feeds on dead animals"},
+    {name: "dikdik", hint: "Tiny antelope with big eyes"},
+    {name: "serval", hint: "Wild cat with long legs and big ears"},
+    {name: "eland", hint: "One of the largest antelope species"}
+];
+
+let currentAnimal;
+let score = 0;
+
+function newRound() {
+    currentAnimal = animals[Math.floor(Math.random() * animals.length)];
+    document.getElementById("hint").textContent = "Hint: " + currentAnimal.hint;
+    document.getElementById("message").textContent = "";
+    document.getElementById("guessInput").value = "";
+}
+
+function checkGuess() {
+    const guess = document.getElementById("guessInput").value.toLowerCase();
+
+    if (guess === currentAnimal.name) {
+        score++;
+        document.getElementById("message").textContent = "Correct! 🎉";
+    } else {
+        document.getElementById("message").textContent = "Wrong! It was " + currentAnimal.name;
+    }
+
+    document.getElementById("score").textContent = "Score: " + score;
+
+    setTimeout(newRound, 1500);
+}
+
+// Start game
+newRound();
+</script>
+
+</body>
+</html>
